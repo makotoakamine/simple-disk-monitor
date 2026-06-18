@@ -1,0 +1,22 @@
+[project]
+name = "diskmonitor"
+version = "0.1.0"
+description = "Disk usage monitor with HTTP listener, sound alerts and live plotting."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=3.0",
+    "waitress>=3.0",
+]
+
+[project.scripts]
+diskmonitor-monitor = "monitor.__main__:main"
+diskmonitor-listener = "listener.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

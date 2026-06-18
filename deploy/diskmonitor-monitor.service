@@ -1,0 +1,16 @@
+[Unit]
+Description=Disk Usage Monitor (samples and POSTs to listener)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=diskmonitor
+Group=diskmonitor
+WorkingDirectory=/opt/diskmonitor
+ExecStart=/usr/bin/env uv run python -m monitor --target LISTENER_HOST:8000 --interval 60 --mount /
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

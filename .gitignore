@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+listener/data/*.db
+listener/data/*.db-journal
+listener/assets/*.wav
+!listener/assets/alert.wav
+.pytest_cache/

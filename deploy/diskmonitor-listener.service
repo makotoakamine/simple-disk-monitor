@@ -1,0 +1,18 @@
+[Unit]
+Description=Disk Monitor Listener (HTTP receiver, alert, dashboard)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=diskmonitor
+Group=diskmonitor
+WorkingDirectory=/opt/diskmonitor
+ExecStart=/usr/bin/env uv run python -m listener --bind 0.0.0.0 --port 8000 --threshold 85
+StateDirectory=diskmonitor
+ReadWritePaths=/opt/diskmonitor/listener/data
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
